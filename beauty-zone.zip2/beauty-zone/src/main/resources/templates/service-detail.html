@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${service.name})}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<section class="section">
+    <div class="container">
+        <nav aria-label="breadcrumb"><ol class="breadcrumb">
+            <li class="breadcrumb-item"><a th:href="@{/services}">Services</a></li>
+            <li class="breadcrumb-item active" aria-current="page" th:text="${service.name}">Service</li>
+        </ol></nav>
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+                <div class="detail-img"><img th:src="@{${service.imageUrl}}" th:alt="${service.name}"></div>
+            </div>
+            <div class="col-lg-7">
+                <span class="badge-soft mb-2" th:text="${service.category}">Category</span>
+                <h1 class="display-5" th:text="${service.name}">Service</h1>
+                <hr class="gold-rule">
+                <p class="fs-5" th:text="${service.description}">Description</p>
+                <div class="d-flex flex-wrap gap-4 my-4">
+                    <div><div class="text-muted small">Price</div><div class="display-font fs-2 text-danger-emphasis" style="color:var(--rose)">&#8377;<span th:text="${#numbers.formatDecimal(service.price, 1, 'COMMA', 0, 'POINT')}">0</span></div></div>
+                    <div><div class="text-muted small">Duration</div><div class="display-font fs-2" th:text="${service.durationLabel}">1 hr</div></div>
+                    <div><div class="text-muted small">Status</div>
+                        <div class="mt-2"><span class="badge-soft badge-live" th:if="${service.available}">Available to book</span>
+                        <span class="badge-soft badge-off" th:unless="${service.available}">Currently unavailable</span></div></div>
+                </div>
+
+                <h2 class="fs-3 mt-4">Appointment times, next 7 days</h2>
+                <div class="d-flex flex-wrap gap-2 my-3">
+                    <div th:each="d : ${days}" class="day-tile" th:classappend="${d.freeSlots == 0} ? 'full'">
+                        <strong th:text="${d.label}">Mon, 01 Jan</strong>
+                        <span class="small text-muted" th:text="${d.freeSlots == 0 ? 'Fully booked' : d.freeSlots + ' free'}">3 free</span>
+                    </div>
+                </div>
+
+                <a class="btn btn-rose btn-lg" th:if="${service.available}" th:href="@{/customer/bookings/new(serviceId=${service.id})}">Book this service</a>
+                <p class="text-muted" th:unless="${service.available}">This service can&rsquo;t be booked right now. Please check back soon or choose another service.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

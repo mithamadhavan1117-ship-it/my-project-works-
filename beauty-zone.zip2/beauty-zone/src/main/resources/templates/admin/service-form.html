@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Service')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('services')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1 th:text="${service.id == null} ? 'Add a service' : 'Edit service'">Service</h1>
+
+    <form th:action="@{/admin/services/save}" th:object="${service}" method="post" enctype="multipart/form-data" class="form-card" style="max-width:760px" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <input type="hidden" th:field="*{imageUrl}">
+        <div class="row g-3">
+            <div class="col-md-8"><label class="form-label" for="name">Name</label>
+                <input class="form-control" id="name" th:field="*{name}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div></div>
+            <div class="col-md-4"><label class="form-label" for="category">Category</label>
+                <input class="form-control" id="category" th:field="*{category}" th:errorclass="is-invalid" list="catList" placeholder="e.g. Bridal">
+                <datalist id="catList"><option value="Bridal"></option><option value="Makeup"></option><option value="Hair"></option><option value="Styling"></option><option value="Skin Care"></option><option value="Mehendi"></option><option value="Packages"></option></datalist>
+                <div class="invalid-msg" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div></div>
+            <div class="col-12"><label class="form-label" for="description">Description</label>
+                <textarea class="form-control" id="description" rows="4" th:field="*{description}" th:errorclass="is-invalid"></textarea>
+                <div class="invalid-msg" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div></div>
+            <div class="col-md-4"><label class="form-label" for="price">Price (&#8377;)</label>
+                <input class="form-control" type="number" step="0.01" min="0" id="price" th:field="*{price}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div></div>
+            <div class="col-md-4"><label class="form-label" for="durationMinutes">Duration (minutes)</label>
+                <input class="form-control" type="number" min="10" step="5" id="durationMinutes" th:field="*{durationMinutes}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('durationMinutes')}" th:errors="*{durationMinutes}"></div></div>
+            <div class="col-md-4 d-flex align-items-end"><div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" id="available" th:field="*{available}">
+                <label class="form-check-label" for="available">Available for booking</label></div></div>
+            <div class="col-12"><label class="form-label" for="imageFile">Image <span class="text-muted">(JPG, PNG, WEBP or GIF, up to 5 MB)</span></label>
+                <input class="form-control" type="file" id="imageFile" name="imageFile" accept="image/*">
+                <div class="mt-2" th:if="${service.imageUrl}"><span class="small text-muted">Current image</span><br>
+                    <img class="thumb" style="width:96px;height:96px" th:src="@{${service.imageUrl}}" alt="Current image"></div></div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-rose" type="submit">Save service</button>
+            <a class="btn btn-outline-rose" th:href="@{/admin/services}">Cancel</a>
+        </div>
+    </form>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

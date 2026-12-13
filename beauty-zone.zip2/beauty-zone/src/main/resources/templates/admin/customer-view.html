@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Customer details')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('customers')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <a class="small" th:href="@{/admin/customers}"><i class="bi bi-arrow-left"></i> All customers</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-3">
+        <h1 class="mb-0" th:text="${customer.fullName}">Name</h1>
+        <a class="btn btn-outline-rose" th:href="@{/admin/customers/{id}/edit(id=${customer.id})}">Edit customer</a>
+    </div>
+    <div class="row g-4">
+        <div class="col-lg-4"><div class="panel">
+            <h2>Contact</h2>
+            <p class="mb-1"><i class="bi bi-envelope me-2"></i><span th:text="${customer.email}">email</span></p>
+            <p class="mb-1"><i class="bi bi-telephone me-2"></i><span th:text="${customer.phone}">phone</span></p>
+            <p class="mb-1" th:if="${customer.address}"><i class="bi bi-geo-alt me-2"></i><span th:text="${customer.address}">addr</span></p>
+            <p class="mb-0 text-muted small">Joined <span th:text="${customer.joinedLabel}">date</span></p>
+        </div></div>
+        <div class="col-lg-8"><div class="panel">
+            <h2>Booking history</h2>
+            <p class="text-muted mb-0" th:if="${#lists.isEmpty(bookings)}">This customer has no bookings yet.</p>
+            <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+                <table class="table bz-table">
+                    <thead><tr><th>Ref</th><th>Service</th><th>Appointment</th><th>Status</th></tr></thead>
+                    <tbody><tr th:each="b : ${bookings}">
+                        <td><a th:href="@{/admin/bookings/{id}(id=${b.id})}" th:text="${b.bookingRef}">ref</a></td>
+                        <td th:text="${b.service.name}">s</td>
+                        <td th:text="${b.slot.dateLabel + ', ' + b.slot.startLabel}">d</td>
+                        <td><span class="badge rounded-pill" th:classappend="'text-bg-' + ${b.status.badge}" th:text="${b.status.label}">s</span></td>
+                    </tr></tbody>
+                </table>
+            </div>
+        </div></div>
+    </div>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Manage services')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('services')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h1 class="mb-0">Services</h1>
+        <a class="btn btn-rose" th:href="@{/admin/services/new}"><i class="bi bi-plus-lg"></i> Add service</a>
+    </div>
+    <div class="panel">
+        <p class="text-muted mb-0" th:if="${#lists.isEmpty(services)}">No services yet. Add your first one.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(services)}">
+            <table class="table table-hover bz-table">
+                <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Duration</th><th>Availability</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="s : ${services}">
+                    <td><img class="thumb" th:src="@{${s.imageUrl}}" th:alt="${s.name}"></td>
+                    <td class="fw-medium" th:text="${s.name}">Name</td>
+                    <td th:text="${s.category}">Cat</td>
+                    <td>&#8377;<span th:text="${#numbers.formatDecimal(s.price, 1, 'COMMA', 0, 'POINT')}">0</span></td>
+                    <td th:text="${s.durationLabel}">1 hr</td>
+                    <td>
+                        <form th:action="@{/admin/services/{id}/toggle(id=${s.id})}" method="post">
+                            <button type="submit" class="btn btn-sm" th:classappend="${s.available} ? 'btn-outline-success' : 'btn-outline-secondary'"
+                                    th:text="${s.available} ? 'Available' : 'Unavailable'">Available</button>
+                        </form>
+                    </td>
+                    <td class="text-end inline-actions">
+                        <a class="btn btn-outline-rose btn-sm" th:href="@{/services/{id}(id=${s.id})}" target="_blank">View</a>
+                        <a class="btn btn-outline-rose btn-sm" th:href="@{/admin/services/{id}/edit(id=${s.id})}">Edit</a>
+                        <form th:action="@{/admin/services/{id}/delete(id=${s.id})}" method="post" data-confirm="Delete this service permanently?">
+                            <button class="btn btn-sm btn-link text-danger" type="submit" title="Delete"><i class="bi bi-trash"></i></button></form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

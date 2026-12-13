@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reports')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('reports')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1>Booking report</h1>
+    <form class="panel mb-4" method="get" th:action="@{/admin/reports}">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3"><label class="form-label" for="from">Appointments from</label><input class="form-control" type="date" id="from" name="from" th:value="${from}" required></div>
+            <div class="col-md-3"><label class="form-label" for="to">To</label><input class="form-control" type="date" id="to" name="to" th:value="${to}" required></div>
+            <div class="col-md-3"><label class="form-label" for="status">Status</label>
+                <select class="form-select" id="status" name="status">
+                    <option value="">All statuses</option>
+                    <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == status}"></option>
+                </select></div>
+            <div class="col-md-3 d-flex gap-2">
+                <button class="btn btn-rose" type="submit">Generate</button>
+                <a class="btn btn-outline-rose" th:href="@{/admin/reports/export(from=${from},to=${to},status=${status})}"><i class="bi bi-download"></i> CSV</a>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num" th:text="${summary.totalBookings}">0</div><div class="lbl">Bookings in range</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num" th:text="${summary.confirmed + summary.completed}">0</div><div class="lbl">Confirmed or completed</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num">&#8377;<span th:text="${#numbers.formatDecimal(summary.bookedValue, 1, 'COMMA', 0, 'POINT')}">0</span></div><div class="lbl">Booked value (excl. cancelled/rejected)</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num">&#8377;<span th:text="${#numbers.formatDecimal(summary.collected, 1, 'COMMA', 0, 'POINT')}">0</span></div><div class="lbl">Collected (paid)</div></div></div>
+    </div>
+
+    <div class="panel">
+        <p class="text-muted mb-0" th:if="${#lists.isEmpty(rows)}">No bookings with appointments in this range.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(rows)}">
+            <table class="table table-hover bz-table">
+                <thead><tr><th>Ref</th><th>Customer</th><th>Service</th><th>Appointment</th><th>Status</th><th class="text-end">Amount</th></tr></thead>
+                <tbody><tr th:each="b : ${rows}">
+                    <td><a th:href="@{/admin/bookings/{id}(id=${b.id})}" th:text="${b.bookingRef}">ref</a></td>
+                    <td th:text="${b.customer.fullName}">c</td>
+                    <td th:text="${b.service.name}">s</td>
+                    <td th:text="${b.slot.dateLabel + ', ' + b.slot.startLabel}">d</td>
+                    <td><span class="badge rounded-pill" th:classappend="'text-bg-' + ${b.status.badge}" th:text="${b.status.label}">s</span></td>
+                    <td class="text-end">&#8377;<span th:text="${#numbers.formatDecimal(b.totalAmount, 1, 'COMMA', 2, 'POINT')}">0</span></td>
+                </tr></tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

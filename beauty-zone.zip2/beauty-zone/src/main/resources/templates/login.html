@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Log in')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="auth-wrap">
+    <div class="form-card w-100" style="max-width:440px">
+        <h1 class="fs-2 mb-1">Welcome back</h1>
+        <p class="text-muted">Log in to manage your appointments.</p>
+
+        <div th:if="${param.error}" class="alert alert-danger">Email or password is incorrect, or the account is disabled.</div>
+        <div th:if="${param.logout}" class="alert alert-success">You have been logged out.</div>
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+        <form th:action="@{/login}" method="post" novalidate>
+            <div class="mb-3">
+                <label class="form-label" for="username">Email</label>
+                <input class="form-control" type="email" id="username" name="username" required autofocus autocomplete="username">
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" type="password" id="password" name="password" required autocomplete="current-password">
+            </div>
+            <button class="btn btn-rose w-100" type="submit">Log in</button>
+        </form>
+        <p class="text-center mt-4 mb-0">New here? <a th:href="@{/register}">Create an account</a></p>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

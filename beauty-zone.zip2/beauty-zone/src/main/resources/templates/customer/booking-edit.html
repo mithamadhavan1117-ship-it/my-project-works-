@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Update booking')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<section class="page-head">
+    <div class="container">
+        <h1>Update your booking</h1>
+        <p class="section-sub mb-0">Reference <strong th:text="${booking.bookingRef}">BZ</strong>. Pick a new time or just change your notes.</p>
+    </div>
+</section>
+
+<section class="section pt-4">
+    <div class="container">
+        <div class="row justify-content-center"><div class="col-lg-8">
+            <div th:replace="~{fragments/layout :: flash}"></div>
+
+            <div class="panel mb-4">
+                <div class="row">
+                    <div class="col-sm-6"><div class="text-muted small">Service</div><div class="fw-medium" th:text="${booking.service.name}">Service</div></div>
+                    <div class="col-sm-6"><div class="text-muted small">Current appointment</div>
+                        <div class="fw-medium"><span th:text="${booking.slot.dateLabel}">Date</span>, <span th:text="${booking.slot.timeLabel}">Time</span></div></div>
+                </div>
+            </div>
+
+            <form th:action="@{/customer/bookings/{id}/update(id=${booking.id})}" method="post" class="form-card">
+                <div class="mb-3">
+                    <label class="form-label" for="bookingDate">New date <span class="text-muted">(leave empty to keep the current time)</span></label>
+                    <input type="date" class="form-control" id="bookingDate" th:min="${minDate}" th:max="${maxDate}" style="max-width:260px">
+                </div>
+                <div id="slotPicker" class="mb-4" data-required="false" th:attr="data-url=@{/api/slots/available}">
+                    <div id="slotList"></div>
+                    <div id="slotMessage" class="slot-status" aria-live="polite"></div>
+                    <input type="hidden" id="slotId" name="slotId" value="">
+                </div>
+                <p class="small text-muted" th:if="${booking.status.name() == 'CONFIRMED'}">
+                    Moving a confirmed booking to a new time sends it back for approval.
+                </p>
+                <div class="mb-4">
+                    <label class="form-label" for="notes">Notes</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="3" maxlength="500" th:text="${booking.notes}"></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" id="bookBtn" class="btn btn-rose btn-lg">Save changes</button>
+                    <a class="btn btn-outline-rose btn-lg" th:href="@{/customer/bookings}">Back</a>
+                </div>
+            </form>
+        </div></div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

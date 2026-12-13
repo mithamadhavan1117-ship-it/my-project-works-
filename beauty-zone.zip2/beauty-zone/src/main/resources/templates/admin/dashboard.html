@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin dashboard')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h1 class="mb-0">Dashboard</h1>
+        <span class="badge-soft badge-live"><i class="bi bi-broadcast"></i> Numbers refresh every 15 seconds</span>
+    </div>
+
+    <div class="row g-3 mb-4" id="adminStats">
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num" data-stat="customers" th:text="${stats.totalCustomers}">0</div><div class="lbl">Total customers</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num" data-stat="bookings" th:text="${stats.totalBookings}">0</div><div class="lbl">Total bookings</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num">&#8377;<span data-stat="revenue" th:text="${#numbers.formatDecimal(stats.revenue, 1, 'COMMA', 0, 'POINT')}">0</span></div><div class="lbl">Revenue collected (paid payments)</div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="num" data-stat="pending" th:text="${stats.pendingRequests}">0</div><div class="lbl">Pending requests</div></div></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="panel">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="mb-0">Latest bookings</h2>
+                    <a class="btn btn-outline-rose btn-sm" th:href="@{/admin/bookings}">All bookings</a>
+                </div>
+                <p class="text-muted" th:if="${#lists.isEmpty(recent)}">No bookings yet. They will appear here as customers book.</p>
+                <div class="table-wrap" th:unless="${#lists.isEmpty(recent)}">
+                    <table class="table table-hover bz-table">
+                        <thead><tr><th>Ref</th><th>Customer</th><th>Service</th><th>Appointment</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+                        <tbody>
+                        <tr th:each="b : ${recent}">
+                            <td><a th:href="@{/admin/bookings/{id}(id=${b.id})}" th:text="${b.bookingRef}">ref</a></td>
+                            <td th:text="${b.customer.fullName}">Name</td>
+                            <td th:text="${b.service.name}">Service</td>
+                            <td><span th:text="${b.slot.dateLabel}">d</span><br><small class="text-muted" th:text="${b.slot.timeLabel}">t</small></td>
+                            <td><span class="badge rounded-pill" th:classappend="'text-bg-' + ${b.status.badge}" th:text="${b.status.label}">s</span></td>
+                            <td class="text-end inline-actions">
+                                <th:block th:if="${b.status.name() == 'PENDING'}">
+                                    <form th:action="@{/admin/bookings/{id}/approve(id=${b.id})}" method="post">
+                                        <input type="hidden" name="from" value="dashboard">
+                                        <button class="btn btn-rose btn-sm" type="submit">Approve</button>
+                                    </form>
+                                    <form th:action="@{/admin/bookings/{id}/reject(id=${b.id})}" method="post" data-prompt="Reason for rejecting (optional):">
+                                        <input type="hidden" name="from" value="dashboard">
+                                        <input type="hidden" name="remark" value="">
+                                        <button class="btn btn-outline-danger btn-sm" type="submit">Reject</button>
+                                    </form>
+                                </th:block>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="panel mb-4">
+                <h2>Booking status</h2>
+                <div class="mb-3"><div class="d-flex justify-content-between"><span>Confirmed</span><strong th:text="${stats.confirmed}">0</strong></div>
+                    <div class="bar"><span th:style="${'width:' + (stats.totalBookings == 0 ? 0 : stats.confirmed * 100 / stats.totalBookings) + '%'}"></span></div></div>
+                <div class="mb-3"><div class="d-flex justify-content-between"><span>Pending</span><strong th:text="${stats.pendingRequests}">0</strong></div>
+                    <div class="bar"><span th:style="${'width:' + (stats.totalBookings == 0 ? 0 : stats.pendingRequests * 100 / stats.totalBookings) + '%'}"></span></div></div>
+                <div class="mb-3"><div class="d-flex justify-content-between"><span>Completed</span><strong th:text="${stats.completed}">0</strong></div>
+                    <div class="bar"><span th:style="${'width:' + (stats.totalBookings == 0 ? 0 : stats.completed * 100 / stats.totalBookings) + '%'}"></span></div></div>
+                <div><div class="d-flex justify-content-between"><span>Cancelled or rejected</span><strong th:text="${stats.cancelledOrRejected}">0</strong></div>
+                    <div class="bar"><span th:style="${'width:' + (stats.totalBookings == 0 ? 0 : stats.cancelledOrRejected * 100 / stats.totalBookings) + '%'}"></span></div></div>
+            </div>
+            <div class="panel">
+                <h2>Quick facts</h2>
+                <p class="mb-1"><strong data-stat="openSlots" th:text="${stats.openSlots}">0</strong> appointment times open for booking</p>
+                <p class="mb-3"><strong th:text="${stats.totalServices}">0</strong> services in the catalogue</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-rose btn-sm" th:href="@{/admin/slots}">Manage availability</a>
+                    <a class="btn btn-outline-rose btn-sm" th:href="@{/admin/bookings/new}">Add booking</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

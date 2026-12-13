@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My bookings')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<section class="page-head">
+    <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
+        <div>
+            <h1>My bookings</h1>
+            <p class="section-sub mb-0">Every appointment you have requested, with its latest status.</p>
+        </div>
+        <a class="btn btn-rose" th:href="@{/customer/bookings/new}">New booking</a>
+    </div>
+</section>
+
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<section class="section pt-4">
+    <div class="container">
+        <div th:if="${#lists.isEmpty(bookings)}" class="text-center py-5">
+            <h2>You haven&rsquo;t booked anything yet</h2>
+            <p class="text-muted">Pick a service and a time, and your booking will show up here.</p>
+            <a class="btn btn-rose" th:href="@{/services}">Browse services</a>
+        </div>
+
+        <div class="panel" th:unless="${#lists.isEmpty(bookings)}">
+            <div class="table-wrap">
+                <table class="table table-hover align-middle bz-table">
+                    <thead><tr>
+                        <th>Reference</th><th>Service</th><th>Appointment</th><th>Status</th><th>Amount</th><th>Payment</th><th class="text-end">Actions</th>
+                    </tr></thead>
+                    <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td class="fw-medium" th:text="${b.bookingRef}">BZ</td>
+                        <td th:text="${b.service.name}">Service</td>
+                        <td><span th:text="${b.slot.dateLabel}">Date</span><br><small class="text-muted" th:text="${b.slot.timeLabel}">Time</small></td>
+                        <td>
+                            <span class="badge rounded-pill" th:classappend="'text-bg-' + ${b.status.badge}" th:text="${b.status.label}">Pending</span>
+                            <div class="small text-muted mt-1" th:if="${b.adminRemark}" th:text="${b.adminRemark}"></div>
+                        </td>
+                        <td>&#8377;<span th:text="${#numbers.formatDecimal(b.totalAmount, 1, 'COMMA', 2, 'POINT')}">0</span></td>
+                        <td th:text="${paymentStatus.get(b.id)}">Unpaid</td>
+                        <td class="text-end inline-actions">
+                            <a class="btn btn-outline-rose btn-sm" th:href="@{/customer/bookings/{id}/confirmation(id=${b.id})}">View</a>
+                            <a class="btn btn-outline-rose btn-sm" th:if="${b.status.active}" th:href="@{/customer/bookings/{id}/edit(id=${b.id})}">Change</a>
+                            <form th:if="${b.status.active}" th:action="@{/customer/bookings/{id}/cancel(id=${b.id})}" method="post"
+                                  data-confirm="Cancel this booking? Your time slot will be released.">
+                                <button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

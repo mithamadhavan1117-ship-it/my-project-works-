@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Booking confirmation')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<section class="section pt-4">
+    <div class="container" style="max-width:760px">
+        <div class="ticket">
+            <div class="ticket-head">
+                <div class="small opacity-75">Booking reference</div>
+                <div class="ticket-ref" th:text="${booking.bookingRef}">BZ000000-XXXXX</div>
+                <span class="badge rounded-pill mt-2" th:classappend="'text-bg-' + ${booking.status.badge}" th:text="${booking.status.label}">Pending</span>
+            </div>
+            <div class="p-4 p-md-5">
+                <div class="row">
+                    <div class="col-sm-6"><dl>
+                        <dt>Service</dt><dd th:text="${booking.service.name}">Service</dd>
+                        <dt>Date</dt><dd th:text="${booking.slot.dateLabel}">Date</dd>
+                        <dt>Time</dt><dd th:text="${booking.slot.timeLabel}">Time</dd>
+                    </dl></div>
+                    <div class="col-sm-6"><dl>
+                        <dt>Name</dt><dd th:text="${booking.customer.fullName}">Name</dd>
+                        <dt>Amount</dt><dd>&#8377;<span th:text="${#numbers.formatDecimal(booking.totalAmount, 1, 'COMMA', 2, 'POINT')}">0</span></dd>
+                        <dt>Payment</dt><dd th:text="${paymentStatus}">Unpaid</dd>
+                    </dl></div>
+                </div>
+                <div th:if="${booking.notes}"><div class="text-muted small">Your notes</div><p th:text="${booking.notes}"></p></div>
+                <div th:if="${booking.adminRemark}"><div class="text-muted small">Note from Beauty Zone</div><p th:text="${booking.adminRemark}"></p></div>
+
+                <p class="text-muted" th:if="${booking.status.name() == 'PENDING'}">
+                    Our team will review your request and confirm it soon. This page and your bookings list will show the new status.
+                </p>
+                <p class="text-muted" th:if="${booking.status.name() == 'CONFIRMED'}">
+                    Your appointment is confirmed. Please arrive 10 minutes early.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 no-print">
+                    <a class="btn btn-rose" th:href="@{/customer/bookings}">All my bookings</a>
+                    <a class="btn btn-outline-rose" th:if="${booking.status.active}" th:href="@{/customer/bookings/{id}/edit(id=${booking.id})}">Change booking</a>
+                    <button class="btn btn-outline-rose" type="button" onclick="window.print()">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

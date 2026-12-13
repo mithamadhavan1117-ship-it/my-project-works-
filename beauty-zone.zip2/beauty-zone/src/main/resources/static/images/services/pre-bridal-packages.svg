@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Pre-Bridal Packages">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e0d2"/><stop offset="1" stop-color="#fffbf4"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="42%" r="45%"><stop offset="0" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<rect width="800" height="600" fill="url(#glow)"/>
+<g>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(0.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(20.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(40.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(60.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(80.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(100.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(120.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(140.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(160.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(180.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(200.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(220.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(240.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(260.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(280.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(300.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(320.0 400 235)"/>
+<ellipse cx="400" cy="85" rx="51.0" ry="93.0" fill="#c4a15a" opacity="0.22" transform="rotate(340.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(0.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(20.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(40.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(60.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(80.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(100.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(120.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(140.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(160.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(180.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(200.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(220.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(240.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(260.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(280.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(300.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(320.0 400 235)"/>
+<ellipse cx="400" cy="130" rx="35.7" ry="65.1" fill="#ffffff" opacity="0.55" transform="rotate(340.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(0.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(20.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(40.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(60.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(80.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(100.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(120.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(140.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(160.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(180.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(200.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(220.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(240.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(260.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(280.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(300.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(320.0 400 235)"/>
+<ellipse cx="400" cy="173" rx="21.1" ry="38.4" fill="#f8e0d2" opacity="0.9" transform="rotate(340.0 400 235)"/>
+<circle cx="400" cy="235" r="26" fill="#c4a15a"/>
+<circle cx="400" cy="235" r="168" fill="none" stroke="#c4a15a" stroke-width="1.5" opacity=".7"/>
+<circle cx="400" cy="235" r="184" fill="none" stroke="#c4a15a" stroke-width=".8" opacity=".5"/>
+</g>
+<text x="400" y="470" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="50" fill="#3b2a30">Pre-Bridal Packages</text>
+<line x1="340" y1="500" x2="460" y2="500" stroke="#c4a15a" stroke-width="2"/>
+<text x="400" y="540" text-anchor="middle" font-family="Jost, Arial, sans-serif" font-size="18" letter-spacing="6" fill="#7d6a6f">BEAUTY ZONE</text>
+</svg>

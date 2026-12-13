@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Slot')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('slots')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1 th:text="${slot.id == null} ? 'Add a slot' : 'Edit slot'">Slot</h1>
+    <form th:action="@{/admin/slots/save}" th:object="${slot}" method="post" class="form-card" style="max-width:560px" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <div class="mb-3"><label class="form-label" for="slotDate">Date</label>
+            <input class="form-control" type="date" id="slotDate" th:field="*{slotDate}" th:errorclass="is-invalid">
+            <div class="invalid-msg" th:if="${#fields.hasErrors('slotDate')}" th:errors="*{slotDate}"></div></div>
+        <div class="row g-3 mb-3">
+            <div class="col-6"><label class="form-label" for="startTime">Start</label>
+                <input class="form-control" type="time" id="startTime" th:field="*{startTime}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('startTime')}" th:errors="*{startTime}"></div></div>
+            <div class="col-6"><label class="form-label" for="endTime">End</label>
+                <input class="form-control" type="time" id="endTime" th:field="*{endTime}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('endTime')}" th:errors="*{endTime}"></div></div>
+        </div>
+        <div class="form-check form-switch mb-4">
+            <input class="form-check-input" type="checkbox" role="switch" id="available" th:field="*{available}">
+            <label class="form-check-label" for="available">Open for booking</label>
+        </div>
+        <button class="btn btn-rose" type="submit">Save slot</button>
+        <a class="btn btn-outline-rose" th:href="@{/admin/slots}">Cancel</a>
+    </form>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Booking details')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('bookings')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <a class="small" th:href="@{/admin/bookings}"><i class="bi bi-arrow-left"></i> All bookings</a>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 mb-3">
+        <h1 class="mb-0" th:text="${booking.bookingRef}">Ref</h1>
+        <span class="badge rounded-pill fs-6" th:classappend="'text-bg-' + ${booking.status.badge}" th:text="${booking.status.label}">Status</span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="panel mb-4">
+                <h2>Details</h2>
+                <div class="row">
+                    <div class="col-sm-6"><dl>
+                        <dt class="text-muted fw-normal small">Customer</dt>
+                        <dd><a th:href="@{/admin/customers/{id}(id=${booking.customer.id})}" th:text="${booking.customer.fullName}">Name</a></dd>
+                        <dt class="text-muted fw-normal small">Contact</dt>
+                        <dd><span th:text="${booking.customer.phone}">phone</span><br><span th:text="${booking.customer.email}">email</span></dd>
+                        <dt class="text-muted fw-normal small">Requested on</dt><dd th:text="${booking.createdLabel}">date</dd>
+                    </dl></div>
+                    <div class="col-sm-6"><dl>
+                        <dt class="text-muted fw-normal small">Service</dt><dd th:text="${booking.service.name}">Service</dd>
+                        <dt class="text-muted fw-normal small">Appointment</dt>
+                        <dd><span th:text="${booking.slot.dateLabel}">d</span><br><span th:text="${booking.slot.timeLabel}">t</span></dd>
+                        <dt class="text-muted fw-normal small">Amount</dt>
+                        <dd>&#8377;<span th:text="${#numbers.formatDecimal(booking.totalAmount, 1, 'COMMA', 2, 'POINT')}">0</span></dd>
+                    </dl></div>
+                </div>
+                <div th:if="${booking.notes}"><div class="text-muted small">Customer notes</div><p th:text="${booking.notes}"></p></div>
+                <div th:if="${booking.adminRemark}"><div class="text-muted small">Admin remark</div><p th:text="${booking.adminRemark}"></p></div>
+            </div>
+
+            <div class="panel">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="mb-0">Payments</h2>
+                    <a class="btn btn-outline-rose btn-sm" th:href="@{/admin/payments/new(bookingId=${booking.id})}">Record payment</a>
+                </div>
+                <p class="text-muted mb-0" th:if="${#lists.isEmpty(payments)}">No payments recorded for this booking.</p>
+                <div class="table-wrap" th:unless="${#lists.isEmpty(payments)}">
+                    <table class="table bz-table">
+                        <thead><tr><th>Amount</th><th>Method</th><th>Status</th><th>Paid on</th></tr></thead>
+                        <tbody><tr th:each="p : ${payments}">
+                            <td>&#8377;<span th:text="${#numbers.formatDecimal(p.amount, 1, 'COMMA', 2, 'POINT')}">0</span></td>
+                            <td th:text="${p.method.label}">Cash</td>
+                            <td><span class="badge rounded-pill" th:classappend="'text-bg-' + ${p.status.badge}" th:text="${p.status.label}">s</span></td>
+                            <td th:text="${p.paidLabel}">-</td>
+                        </tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="panel mb-4">
+                <h2>Update status</h2>
+                <p class="text-muted" th:unless="${booking.status.active}">This booking is <span th:text="${booking.status.label.toLowerCase()}">closed</span>, so its status is final.</p>
+                <form th:if="${booking.status.active}" th:action="@{/admin/bookings/{id}/status(id=${booking.id})}" method="post">
+                    <input type="hidden" name="from" value="view">
+                    <div class="mb-3"><label class="form-label" for="status">New status</label>
+                        <select class="form-select" id="status" name="status">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}" th:selected="${s == booking.status}"></option>
+                        </select></div>
+                    <div class="mb-3"><label class="form-label" for="remark">Remark for the customer <span class="text-muted">(optional)</span></label>
+                        <input class="form-control" id="remark" name="remark" maxlength="500"></div>
+                    <button class="btn btn-rose" type="submit">Save status</button>
+                    <p class="small text-muted mt-2 mb-0">Rejecting or cancelling frees the time slot for other customers.</p>
+                </form>
+            </div>
+
+            <div class="panel mb-4" th:if="${booking.status.active}">
+                <h2>Reschedule</h2>
+                <form th:action="@{/admin/bookings/{id}/reschedule(id=${booking.id})}" method="post">
+                    <div class="mb-3"><select class="form-select" name="slotId" required>
+                        <option value="">Choose a free slot</option>
+                        <option th:each="s : ${openSlots}" th:value="${s.id}" th:text="${s.dateLabel + ', ' + s.timeLabel}"></option>
+                    </select></div>
+                    <button class="btn btn-outline-rose" type="submit">Move booking</button>
+                </form>
+            </div>
+
+            <form th:action="@{/admin/bookings/{id}/delete(id=${booking.id})}" method="post" data-confirm="Delete this booking and its payments permanently?">
+                <button class="btn btn-outline-danger" type="submit"><i class="bi bi-trash"></i> Delete booking</button>
+            </form>
+        </div>
+    </div>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

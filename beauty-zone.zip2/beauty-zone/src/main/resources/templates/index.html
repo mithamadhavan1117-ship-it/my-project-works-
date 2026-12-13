@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Bridal and Beauty Studio')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7 hero-seq">
+                <h1>Every Bride Deserves Her Perfect Glow.</h1>
+                <p class="lead mt-3">Your Beauty, Our Passion. Your Big Day, Our Responsibility.</p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a class="btn btn-rose btn-lg" th:href="@{/customer/bookings/new}">Book your appointment</a>
+                    <a class="btn btn-outline-rose btn-lg" th:href="@{/services}">Browse services</a>
+                </div>
+                <div class="stat-row">
+                    <div><div class="num" th:text="${serviceCount}">10</div><div class="lbl">services to choose from</div></div>
+                    <div><div class="num" th:text="${openSlots}">0</div><div class="lbl">appointment times open now</div></div>
+                    <div><div class="num" th:text="${completedCount}">0</div><div class="lbl">appointments completed</div></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="arch-frame"><img th:src="@{/images/hero-bride.svg}" alt="Illustration of a bride wearing a veil and holding a bouquet"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Our signature services</h2>
+            <hr class="gold-rule">
+            <p class="section-sub mx-auto">From the engagement to the reception, every look is planned with you in a private consultation.</p>
+        </div>
+        <div class="row g-4">
+            <th:block th:each="s : ${featured}">
+                <div th:replace="~{fragments/layout :: serviceCard(${s})}"></div>
+            </th:block>
+        </div>
+        <div class="text-center mt-5"><a class="btn btn-outline-rose" th:href="@{/services}">See all services</a></div>
+    </div>
+</section>
+
+<section class="quote-band">
+    <hr class="gold-rule mx-auto">
+    <blockquote>Where Every Bride&rsquo;s Dream Becomes Beautiful Reality.</blockquote>
+</section>
+
+<section class="section section-tint">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <h2 class="section-title">Booking takes a minute</h2>
+                <hr class="gold-rule">
+                <p class="section-sub">Times shown are live. When someone takes a slot, it disappears from everyone else&rsquo;s screen, so your appointment is never double-booked.</p>
+            </div>
+            <div class="col-lg-7">
+                <ol class="step-list">
+                    <li><h4>Create your account</h4><p class="text-muted mb-0">Register once to keep all your bookings and details in one place.</p></li>
+                    <li><h4>Choose a service and a time</h4><p class="text-muted mb-0">Pick a date and see which times are free for that day.</p></li>
+                    <li><h4>We confirm your request</h4><p class="text-muted mb-0">Our team approves it, and you can see the status update on your bookings page.</p></li>
+                </ol>
+                <a class="btn btn-rose mt-2" th:href="@{/register}" sec:authorize="isAnonymous()" >Create an account</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

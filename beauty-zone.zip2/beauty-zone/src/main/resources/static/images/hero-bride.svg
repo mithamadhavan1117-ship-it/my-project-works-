@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Illustration of a bride with a veil and bouquet">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9e3e5"/><stop offset="1" stop-color="#e9b5c0"/></linearGradient>
+<linearGradient id="gown" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#f1e4d4"/></linearGradient>
+</defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="400" cy="400" r="300" fill="none" stroke="#c4a15a" stroke-width="2" opacity=".7"/>
+<circle cx="400" cy="400" r="340" fill="none" stroke="#c4a15a" stroke-width="1" opacity=".5"/>
+<circle cx="400" cy="400" r="250" fill="#fff" opacity=".35"/>
+<path d="M400 238 C 260 270 220 560 170 990 L 630 990 C 580 560 540 270 400 238 Z" fill="#ffffff" opacity=".42"/>
+<path d="M372 420 L428 420 C 436 540 520 700 640 1000 L160 1000 C 280 700 364 540 372 420 Z" fill="url(#gown)"/>
+<path d="M372 420 C 384 470 416 470 428 420" fill="none" stroke="#e5d3bd" stroke-width="3"/>
+<path d="M300 760 C 380 700 420 700 500 760" fill="none" stroke="#e5d3bd" stroke-width="2" opacity=".8"/>
+<path d="M260 880 C 360 800 440 800 540 880" fill="none" stroke="#e5d3bd" stroke-width="2" opacity=".8"/>
+<path d="M336 428 C 344 380 456 380 464 428 L 436 440 L 364 440 Z" fill="#e3b79a"/>
+<rect x="386" y="360" width="28" height="40" fill="#e3b79a"/>
+<circle cx="400" cy="300" r="56" fill="#3b2a30"/>
+<ellipse cx="400" cy="318" rx="42" ry="52" fill="#e9c3a6"/>
+<circle cx="400" cy="244" r="28" fill="#3b2a30"/>
+<path d="M370 312 Q380 306 390 312 M410 312 Q420 306 430 312" stroke="#3b2a30" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M386 342 Q400 352 414 342" stroke="#a9475e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M352 256 C 392 224 410 224 448 256" fill="none" stroke="#c4a15a" stroke-width="4" stroke-linecap="round"/>
+<g>
+<circle cx="400" cy="536" r="34" fill="#a9475e"/><circle cx="366" cy="556" r="28" fill="#c9687e"/><circle cx="436" cy="556" r="28" fill="#c9687e"/>
+<circle cx="400" cy="580" r="26" fill="#e8a9b2"/><circle cx="378" cy="520" r="18" fill="#efc1c8"/><circle cx="426" cy="518" r="18" fill="#efc1c8"/>
+<path d="M386 600 L 372 660 M414 600 L 428 660" stroke="#6b8f6a" stroke-width="6" stroke-linecap="round"/>
+</g>
+<path d="M180 158 Q180 180 202 180 Q180 180 180 202 Q180 180 158 180 Q180 180 180 158Z" fill="#c4a15a" opacity="0.9"/><path d="M640 134 Q640 150 656 150 Q640 150 640 166 Q640 150 624 150 Q640 150 640 134Z" fill="#c4a15a" opacity="0.9"/><path d="M690 394 Q690 420 716 420 Q690 420 690 446 Q690 420 664 420 Q690 420 690 394Z" fill="#c4a15a" opacity="0.9"/><path d="M120 506 Q120 520 134 520 Q120 520 120 534 Q120 520 106 520 Q120 520 120 506Z" fill="#c4a15a" opacity="0.9"/><path d="M600 742 Q600 760 618 760 Q600 760 600 778 Q600 760 582 760 Q600 760 600 742Z" fill="#c4a15a" opacity="0.9"/><path d="M210 700 Q210 720 230 720 Q210 720 210 740 Q210 720 190 720 Q210 720 210 700Z" fill="#c4a15a" opacity="0.9"/>
+</svg>

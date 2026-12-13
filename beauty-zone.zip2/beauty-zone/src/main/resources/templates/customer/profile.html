@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My profile')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<section class="page-head">
+    <div class="container"><h1>My profile</h1>
+        <p class="section-sub mb-0">Keep your contact details current so we can reach you about your appointments.</p></div>
+</section>
+
+<section class="section pt-4">
+    <div class="container">
+        <div class="row justify-content-center"><div class="col-lg-7">
+            <div th:replace="~{fragments/layout :: flash}"></div>
+            <form th:action="@{/customer/profile}" th:object="${profileDto}" method="post" class="form-card" novalidate>
+                <div class="mb-3">
+                    <label class="form-label" for="email">Email (used to log in)</label>
+                    <input class="form-control" id="email" th:value="${me.email}" disabled>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="fullName">Full name</label>
+                    <input class="form-control" id="fullName" th:field="*{fullName}" th:errorclass="is-invalid">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input class="form-control" id="phone" th:field="*{phone}" th:errorclass="is-invalid">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label" for="address">Address</label>
+                    <input class="form-control" id="address" th:field="*{address}">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+                </div>
+                <hr>
+                <h2 class="fs-4">Change password</h2>
+                <p class="text-muted small">Leave these empty to keep your current password.</p>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label" for="newPassword">New password</label>
+                        <input class="form-control" type="password" id="newPassword" th:field="*{newPassword}" autocomplete="new-password">
+                        <div class="invalid-msg" th:if="${#fields.hasErrors('newPassword')}" th:errors="*{newPassword}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="confirmPassword">Confirm new password</label>
+                        <input class="form-control" type="password" id="confirmPassword" th:field="*{confirmPassword}" th:errorclass="is-invalid" autocomplete="new-password">
+                        <div class="invalid-msg" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+                    </div>
+                </div>
+                <button class="btn btn-rose" type="submit">Save profile</button>
+            </form>
+        </div></div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

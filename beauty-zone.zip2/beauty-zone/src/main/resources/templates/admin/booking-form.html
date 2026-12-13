@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Add booking')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('bookings')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1>Add a booking</h1>
+    <p class="text-muted">For phone or walk-in customers. The booking is confirmed straight away.</p>
+
+    <form th:action="@{/admin/bookings/save}" method="post" class="form-card" style="max-width:680px">
+        <div class="mb-3"><label class="form-label" for="customerId">Customer</label>
+            <select class="form-select" id="customerId" name="customerId" required>
+                <option value="">Choose a customer</option>
+                <option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.fullName + ' (' + c.phone + ')'}"></option>
+            </select>
+            <div class="form-text">New customer? <a th:href="@{/admin/customers/new}">Add them first</a>.</div></div>
+        <div class="mb-3"><label class="form-label" for="serviceId">Service</label>
+            <select class="form-select" id="serviceId" name="serviceId" required>
+                <option value="">Choose a service</option>
+                <option th:each="s : ${services}" th:value="${s.id}" th:text="${s.name + ' - Rs. ' + #numbers.formatDecimal(s.price, 1, 'COMMA', 0, 'POINT')}"></option>
+            </select></div>
+        <div class="mb-3"><label class="form-label" for="slotId">Time slot</label>
+            <select class="form-select" id="slotId" name="slotId" required>
+                <option value="">Choose a free slot</option>
+                <option th:each="s : ${openSlots}" th:value="${s.id}" th:text="${s.dateLabel + ', ' + s.timeLabel}"></option>
+            </select></div>
+        <div class="mb-4"><label class="form-label" for="notes">Notes</label>
+            <textarea class="form-control" id="notes" name="notes" rows="2" maxlength="500"></textarea></div>
+        <button class="btn btn-rose" type="submit">Create booking</button>
+        <a class="btn btn-outline-rose" th:href="@{/admin/bookings}">Cancel</a>
+    </form>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

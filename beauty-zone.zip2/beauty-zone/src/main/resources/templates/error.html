@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Something went wrong')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="auth-wrap">
+    <div class="text-center" style="max-width:520px">
+        <div class="display-font" style="font-size:5rem;color:var(--gold)" th:text="${status} ?: 'Oops'">404</div>
+        <h1 class="fs-2" th:switch="${status}">
+            <span th:case="403">You don&rsquo;t have access to this page</span>
+            <span th:case="404">We couldn&rsquo;t find that page</span>
+            <span th:case="*">Something went wrong on our side</span>
+        </h1>
+        <p class="text-muted">Head back to the home page, or log in with the right account if you were trying to reach your bookings or the admin area.</p>
+        <a class="btn btn-rose" th:href="@{/}">Back to home</a>
+    </div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

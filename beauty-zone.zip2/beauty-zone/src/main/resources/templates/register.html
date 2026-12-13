@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create account')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<main class="auth-wrap">
+    <div class="form-card w-100" style="max-width:560px">
+        <h1 class="fs-2 mb-1">Create your account</h1>
+        <p class="text-muted">One account keeps all your bookings in one place.</p>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <form th:action="@{/register}" th:object="${registerDto}" method="post" novalidate>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label" for="fullName">Full name</label>
+                    <input class="form-control" id="fullName" th:field="*{fullName}" th:errorclass="is-invalid" autocomplete="name">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div>
+                </div>
+                <div class="col-md-7">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" type="email" id="email" th:field="*{email}" th:errorclass="is-invalid" autocomplete="email">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+                <div class="col-md-5">
+                    <label class="form-label" for="phone">Phone</label>
+                    <input class="form-control" id="phone" th:field="*{phone}" th:errorclass="is-invalid" autocomplete="tel">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="password">Password</label>
+                    <input class="form-control" type="password" id="password" th:field="*{password}" th:errorclass="is-invalid" autocomplete="new-password">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="confirmPassword">Confirm password</label>
+                    <input class="form-control" type="password" id="confirmPassword" th:field="*{confirmPassword}" th:errorclass="is-invalid" autocomplete="new-password">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="address">Address <span class="text-muted">(optional)</span></label>
+                    <input class="form-control" id="address" th:field="*{address}">
+                    <div class="invalid-msg" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+                </div>
+            </div>
+            <button class="btn btn-rose w-100 mt-4" type="submit">Create account</button>
+        </form>
+        <p class="text-center mt-4 mb-0">Already registered? <a th:href="@{/login}">Log in</a></p>
+    </div>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

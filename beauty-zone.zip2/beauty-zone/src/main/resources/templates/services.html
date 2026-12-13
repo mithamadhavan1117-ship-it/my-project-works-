@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Services')}"></head>
+<body class="has-nav">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<div th:replace="~{fragments/layout :: flash}"></div>
+
+<section class="page-head">
+    <div class="container">
+        <h1>Bridal &amp; beauty services</h1>
+        <p class="section-sub mb-0">Search by name, narrow by category or budget, and book the time that suits you.</p>
+    </div>
+</section>
+
+<section class="section pt-4">
+    <div class="container">
+        <form class="form-card mb-5" method="get" th:action="@{/services}">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label" for="q">Search</label>
+                    <input class="form-control" id="q" name="q" th:value="${q}" placeholder="e.g. bridal, hair, facial">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="category">Category</label>
+                    <select class="form-select" id="category" name="category">
+                        <option value="">All categories</option>
+                        <option th:each="c : ${categories}" th:value="${c}" th:text="${c}" th:selected="${c == category}"></option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label" for="maxPrice">Max price (&#8377;)</label>
+                    <input class="form-control" type="number" min="0" step="500" id="maxPrice" name="maxPrice" th:value="${maxPrice}">
+                </div>
+                <div class="col-md-3 d-flex gap-2 align-items-center">
+                    <div class="form-check me-2">
+                        <input class="form-check-input" type="checkbox" id="availableOnly" name="availableOnly" value="true" th:checked="${availableOnly}">
+                        <label class="form-check-label" for="availableOnly">Available only</label>
+                    </div>
+                    <button class="btn btn-rose" type="submit">Filter</button>
+                    <a class="btn btn-outline-rose" th:href="@{/services}">Reset</a>
+                </div>
+            </div>
+        </form>
+
+        <div th:if="${#lists.isEmpty(services)}" class="text-center py-5">
+            <h3>No services match your search</h3>
+            <p class="text-muted">Try a different word, or clear the filters to see everything.</p>
+            <a class="btn btn-rose" th:href="@{/services}">Show all services</a>
+        </div>
+
+        <div class="row g-4" th:unless="${#lists.isEmpty(services)}">
+            <th:block th:each="s : ${services}">
+                <div th:replace="~{fragments/layout :: serviceCard(${s})}"></div>
+            </th:block>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

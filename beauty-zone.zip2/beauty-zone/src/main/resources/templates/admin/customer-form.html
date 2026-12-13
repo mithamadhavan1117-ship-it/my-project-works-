@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Customer')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('customers')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <h1 th:text="${customer.id == null} ? 'Add a customer' : 'Edit customer'">Customer</h1>
+    <form th:action="@{/admin/customers/save}" th:object="${customer}" method="post" class="form-card" style="max-width:700px" novalidate>
+        <input type="hidden" th:field="*{id}">
+        <div class="row g-3">
+            <div class="col-12"><label class="form-label" for="fullName">Full name</label>
+                <input class="form-control" id="fullName" th:field="*{fullName}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></div></div>
+            <div class="col-md-7"><label class="form-label" for="email">Email</label>
+                <input class="form-control" type="email" id="email" th:field="*{email}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div></div>
+            <div class="col-md-5"><label class="form-label" for="phone">Phone</label>
+                <input class="form-control" id="phone" th:field="*{phone}" th:errorclass="is-invalid">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div></div>
+            <div class="col-12"><label class="form-label" for="address">Address</label>
+                <input class="form-control" id="address" th:field="*{address}">
+                <div class="invalid-msg" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div></div>
+            <div class="col-md-7"><label class="form-label" for="password">Password</label>
+                <input class="form-control" type="password" id="password" th:field="*{password}" autocomplete="new-password">
+                <div class="form-text" th:text="${customer.id == null} ? 'Required for a new customer (at least 6 characters).' : 'Leave empty to keep the current password.'"></div>
+                <div class="invalid-msg" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div></div>
+            <div class="col-md-5 d-flex align-items-center"><div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="enabled" th:field="*{enabled}">
+                <label class="form-check-label" for="enabled">Account enabled</label></div></div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button class="btn btn-rose" type="submit">Save customer</button>
+            <a class="btn btn-outline-rose" th:href="@{/admin/customers}">Cancel</a>
+        </div>
+    </form>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

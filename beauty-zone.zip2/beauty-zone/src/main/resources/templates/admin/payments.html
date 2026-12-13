@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Payments')}"></head>
+<body class="admin-body">
+<header th:replace="~{fragments/layout :: adminnav}"></header>
+<div class="admin-wrap">
+<aside th:replace="~{fragments/layout :: sidebar('payments')}"></aside>
+<main class="admin-main">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h1 class="mb-0">Payments</h1>
+        <a class="btn btn-rose" th:href="@{/admin/payments/new}"><i class="bi bi-plus-lg"></i> Record payment</a>
+    </div>
+    <div class="stat-card mb-4" style="max-width:320px"><div class="num">&#8377;<span th:text="${#numbers.formatDecimal(collected, 1, 'COMMA', 2, 'POINT')}">0</span></div><div class="lbl">Collected (status Paid)</div></div>
+    <div class="panel">
+        <p class="text-muted mb-0" th:if="${#lists.isEmpty(payments)}">No payments recorded yet.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(payments)}">
+            <table class="table table-hover bz-table">
+                <thead><tr><th>Booking</th><th>Customer</th><th>Amount</th><th>Method</th><th>Status</th><th>Paid on</th><th>Reference</th><th class="text-end">Actions</th></tr></thead>
+                <tbody>
+                <tr th:each="p : ${payments}">
+                    <td><a th:href="@{/admin/bookings/{id}(id=${p.booking.id})}" th:text="${p.booking.bookingRef}">ref</a></td>
+                    <td th:text="${p.booking.customer.fullName}">c</td>
+                    <td>&#8377;<span th:text="${#numbers.formatDecimal(p.amount, 1, 'COMMA', 2, 'POINT')}">0</span></td>
+                    <td th:text="${p.method.label}">m</td>
+                    <td><span class="badge rounded-pill" th:classappend="'text-bg-' + ${p.status.badge}" th:text="${p.status.label}">s</span></td>
+                    <td th:text="${p.paidLabel}">-</td>
+                    <td th:text="${p.transactionRef} ?: '-'">-</td>
+                    <td class="text-end inline-actions">
+                        <a class="btn btn-outline-rose btn-sm" th:href="@{/admin/payments/{id}/edit(id=${p.id})}">Edit</a>
+                        <form th:action="@{/admin/payments/{id}/delete(id=${p.id})}" method="post" data-confirm="Delete this payment record?">
+                            <button class="btn btn-sm btn-link text-danger" type="submit" title="Delete"><i class="bi bi-trash"></i></button></form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
