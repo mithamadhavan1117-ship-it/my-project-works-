@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Event Details')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="card">
+        <div class="toolbar">
+            <h2 th:text="${event.name}">Event Name</h2>
+            <span class="badge" th:classappend="'badge-' + ${event.status}" th:text="${event.status}">Planned</span>
+        </div>
+
+        <div class="detail-grid">
+            <div class="detail-item"><span>Event Type</span><p th:text="${event.eventType}"></p></div>
+            <div class="detail-item"><span>Date</span><p th:text="${#temporals.format(event.eventDate, 'EEEE, dd MMMM yyyy')}"></p></div>
+            <div class="detail-item"><span>Time</span><p th:text="${#temporals.format(event.eventTime, 'hh:mm a')}"></p></div>
+            <div class="detail-item"><span>Venue</span><p th:text="${event.venue}"></p></div>
+            <div class="detail-item"><span>Organizer</span><p th:text="${event.organizer}"></p></div>
+            <div class="detail-item"><span>Contact</span><p th:text="${event.contactInfo != null and !event.contactInfo.isEmpty()} ? ${event.contactInfo} : '-'"></p></div>
+            <div class="detail-item"><span>Expected Guests</span><p th:text="${event.guestCount != null} ? ${event.guestCount} : '-'"></p></div>
+            <div class="detail-item"><span>Budget</span><p th:text="${event.budget != null} ? '₹ ' + ${#numbers.formatDecimal(event.budget, 1, 'COMMA', 2, 'POINT')} : '-'"></p></div>
+            <div class="detail-item" style="grid-column: 1 / -1;"><span>Description</span><p th:text="${event.description != null and !event.description.isEmpty()} ? ${event.description} : '-'"></p></div>
+        </div>
+
+        <div class="form-actions">
+            <a th:href="@{/events/edit/{id}(id=${event.id})}" class="btn btn-warning">Edit</a>
+            <form class="inline-form" th:action="@{/events/delete/{id}(id=${event.id})}" method="post"
+                  onsubmit="return confirm('Are you sure you want to delete this event?');">
+                <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+            <a th:href="@{/events}" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

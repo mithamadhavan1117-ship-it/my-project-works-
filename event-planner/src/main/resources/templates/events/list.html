@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('All Events')}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+
+    <!-- Flash messages -->
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <!-- Summary cards -->
+    <div class="stats">
+        <div class="stat-card">
+            <h3>Total Events</h3>
+            <p th:text="${totalEvents}">0</p>
+        </div>
+        <div class="stat-card planned">
+            <h3>Planned</h3>
+            <p th:text="${plannedCount}">0</p>
+        </div>
+        <div class="stat-card confirmed">
+            <h3>Confirmed</h3>
+            <p th:text="${confirmedCount}">0</p>
+        </div>
+        <div class="stat-card completed">
+            <h3>Completed</h3>
+            <p th:text="${completedCount}">0</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="toolbar">
+            <h2>Event List</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <form class="search-form" th:action="@{/events}" method="get">
+                    <input type="text" name="keyword" th:value="${keyword}"
+                           placeholder="Search name, venue, organizer...">
+                    <button type="submit" class="btn btn-primary">Search</button>
+                    <a th:href="@{/events}" class="btn btn-secondary" th:if="${keyword != null and !keyword.isEmpty()}">Clear</a>
+                </form>
+                <a th:href="@{/events/new}" class="btn btn-primary">+ Add Event</a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Event Name</th>
+                    <th>Type</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Venue</th>
+                    <th>Organizer</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="e, stat : ${events}">
+                    <td th:text="${stat.count}">1</td>
+                    <td><strong th:text="${e.name}">Name</strong></td>
+                    <td th:text="${e.eventType}">Wedding</td>
+                    <td th:text="${#temporals.format(e.eventDate, 'dd MMM yyyy')}">01 Jan 2026</td>
+                    <td th:text="${#temporals.format(e.eventTime, 'hh:mm a')}">10:00 AM</td>
+                    <td th:text="${e.venue}">Venue</td>
+                    <td th:text="${e.organizer}">Organizer</td>
+                    <td><span class="badge" th:classappend="'badge-' + ${e.status}" th:text="${e.status}">Planned</span></td>
+                    <td class="actions">
+                        <a class="btn btn-info btn-sm" th:href="@{/events/view/{id}(id=${e.id})}">View</a>
+                        <a class="btn btn-warning btn-sm" th:href="@{/events/edit/{id}(id=${e.id})}">Edit</a>
+                        <form class="inline-form" th:action="@{/events/delete/{id}(id=${e.id})}" method="post"
+                              onsubmit="return confirm('Are you sure you want to delete this event?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(events)}">
+                    <td colspan="9" class="empty">No events found. Click "+ Add Event" to create your first event.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${pageTitle})}"></head>
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="card">
+        <div class="toolbar">
+            <h2 th:text="${pageTitle}">Add New Event</h2>
+        </div>
+
+        <form th:action="@{/events/save}" th:object="${event}" method="post">
+            <!-- hidden id: empty for create, filled for edit -->
+            <input type="hidden" th:field="*{id}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="name">Event Name *</label>
+                    <input type="text" id="name" th:field="*{name}" placeholder="e.g. Ravi &amp; Priya Wedding">
+                    <span class="error-text" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventType">Event Type *</label>
+                    <select id="eventType" th:field="*{eventType}">
+                        <option value="">-- Select type --</option>
+                        <option th:each="t : ${eventTypes}" th:value="${t}" th:text="${t}"></option>
+                    </select>
+                    <span class="error-text" th:if="${#fields.hasErrors('eventType')}" th:errors="*{eventType}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventDate">Date *</label>
+                    <input type="date" id="eventDate" th:field="*{eventDate}">
+                    <span class="error-text" th:if="${#fields.hasErrors('eventDate')}" th:errors="*{eventDate}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="eventTime">Time *</label>
+                    <input type="time" id="eventTime" th:field="*{eventTime}">
+                    <span class="error-text" th:if="${#fields.hasErrors('eventTime')}" th:errors="*{eventTime}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="venue">Venue *</label>
+                    <input type="text" id="venue" th:field="*{venue}" placeholder="e.g. Madurai Grand Hall">
+                    <span class="error-text" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="organizer">Organizer *</label>
+                    <input type="text" id="organizer" th:field="*{organizer}" placeholder="Organizer / client name">
+                    <span class="error-text" th:if="${#fields.hasErrors('organizer')}" th:errors="*{organizer}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInfo">Contact (phone / email)</label>
+                    <input type="text" id="contactInfo" th:field="*{contactInfo}">
+                    <span class="error-text" th:if="${#fields.hasErrors('contactInfo')}" th:errors="*{contactInfo}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="guestCount">Expected Guests</label>
+                    <input type="number" id="guestCount" th:field="*{guestCount}" min="0">
+                    <span class="error-text" th:if="${#fields.hasErrors('guestCount')}" th:errors="*{guestCount}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="budget">Budget (₹)</label>
+                    <input type="number" id="budget" th:field="*{budget}" min="0" step="0.01">
+                    <span class="error-text" th:if="${#fields.hasErrors('budget')}" th:errors="*{budget}"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" th:field="*{status}">
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label for="description">Description / Notes</label>
+                    <textarea id="description" th:field="*{description}" placeholder="Decoration, catering, special requirements..."></textarea>
+                    <span class="error-text" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Save Event</button>
+                <a th:href="@{/events}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+</html>

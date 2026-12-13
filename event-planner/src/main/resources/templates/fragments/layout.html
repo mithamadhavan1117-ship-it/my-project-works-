@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | Event Planner'">Event Planner</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav class="navbar" th:fragment="navbar">
+    <a class="brand" th:href="@{/events}">🎉 Event Planner</a>
+    <div>
+        <a class="nav-link" th:href="@{/events}">All Events</a>
+        <a class="nav-link" th:href="@{/events/new}">+ Add Event</a>
+    </div>
+</nav>
+
+<footer th:fragment="footer">
+    Event Planning Management &copy; 2026 &mdash; Spring Boot + Thymeleaf + MySQL
+</footer>
+
+</body>
+</html>
